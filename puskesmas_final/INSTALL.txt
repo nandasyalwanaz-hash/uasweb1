@@ -1,0 +1,131 @@
+=================================================================
+    PANDUAN INSTALASI SISTEM INFORMASI PUSKESMAS
+=================================================================
+
+PERSYARATAN SISTEM:
+-------------------
+- Web Server (Apache/Nginx)
+- PHP 7.4 atau lebih tinggi
+- MySQL 5.7 atau MariaDB 10.x
+- Web Browser (Chrome, Firefox, Edge)
+
+LANGKAH INSTALASI:
+------------------
+
+1. PERSIAPAN WEB SERVER
+   - Install XAMPP/WAMP/LAMP
+   - Pastikan Apache dan MySQL sudah berjalan
+
+2. EKSTRAK FILE
+   - Ekstrak folder 'puskes_fix' ke direktori web:
+     * XAMPP: C:/xampp/htdocs/
+     * WAMP: C:/wamp64/www/
+     * Linux: /var/www/html/
+
+3. SETUP DATABASE
+   a. Buka phpMyAdmin (http://localhost/phpmyadmin)
+   b. Buat database baru dengan nama: puskes
+   c. Import file SQL yang Anda miliki (database dari dokumen)
+   d. Pastikan semua tabel ter-import dengan baik
+
+4. KONFIGURASI DATABASE
+   - Buka file: config/database.php
+   - Sesuaikan setting koneksi:
+     
+     define('DB_HOST', 'localhost');
+     define('DB_USER', 'root');          // Username MySQL
+     define('DB_PASS', '');              // Password MySQL (kosong untuk default XAMPP)
+     define('DB_NAME', 'puskes');        // Nama database
+
+5. SET PERMISSION (untuk Linux)
+   chmod 755 -R puskes_fix/
+   chown www-data:www-data -R puskes_fix/
+
+6. AKSES APLIKASI
+   - Buka browser
+   - Ketik: http://localhost/puskes_fix/
+   - Login dengan:
+     Username: snz.iie
+     Password: (sesuai yang di database Anda)
+
+7. MEMBUAT USER BARU (Opsional)
+   - Login ke phpMyAdmin
+   - Buka tabel: master_user
+   - Insert data baru atau gunakan query:
+   
+   INSERT INTO master_user (username, password, nama_lengkap, email) 
+   VALUES ('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator', 'admin@puskesmas.com');
+   
+   (Password di atas adalah hash dari: password)
+
+TROUBLESHOOTING:
+---------------
+
+MASALAH: "Koneksi database gagal"
+SOLUSI: 
+- Cek apakah MySQL sudah running
+- Periksa username, password di config/database.php
+- Pastikan database 'puskes' sudah dibuat
+
+MASALAH: "Page not found" atau 404
+SOLUSI:
+- Pastikan path URL sesuai dengan folder ekstrak
+- Cek file index.php ada di root folder
+
+MASALAH: "Session error"
+SOLUSI:
+- Pastikan PHP session enabled
+- Cek permission folder (Linux)
+
+MASALAH: "Tabel tidak ditemukan"
+SOLUSI:
+- Import ulang database
+- Pastikan semua tabel ter-create dengan baik
+
+FITUR UTAMA:
+-----------
+✅ CRUD Master Data (Pasien, Tenaga Medis, Poli, Tindakan, Obat, ICD-X, Asuransi)
+✅ CRUD Transaksi (Kunjungan, Pemeriksaan, Diagnosa, Resep)
+✅ Laporan Terintegrasi (Kunjungan, Pemeriksaan, Resep)
+✅ Dashboard dengan Statistik
+✅ Fitur Pencarian Pasien
+✅ Export/Print Laporan
+✅ Desain Modern & Minimal
+✅ Responsive Design
+
+CATATAN PENTING:
+---------------
+- Semua password pengguna sudah di-hash untuk keamanan
+- IMT (Indeks Massa Tubuh) dihitung otomatis
+- Semua relasi antar tabel sudah terintegrasi
+- Laporan bisa di-filter berdasarkan tanggal
+- Data sampel sudah tersedia di database
+
+STRUKTUR MENU:
+-------------
+1. Dashboard (Statistik umum)
+2. Master Data
+   - Data Pasien
+   - Tenaga Medis
+   - Poli
+   - Tindakan
+   - Obat
+   - ICD-X
+   - Asuransi
+3. Transaksi
+   - Kunjungan
+   - Pemeriksaan
+   - Diagnosa
+   - Resep Obat
+4. Laporan
+   - Laporan Kunjungan
+   - Laporan Pemeriksaan
+   - Laporan Resep
+
+SUPPORT:
+--------
+Untuk bantuan lebih lanjut, hubungi administrator sistem.
+
+=================================================================
+           SELAMAT MENGGUNAKAN SISTEM PUSKESMAS
+=================================================================
